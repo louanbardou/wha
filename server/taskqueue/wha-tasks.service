@@ -1,0 +1,47 @@
+[Unit]
+Description=Wha task outbox for the external agent (127.0.0.1:3019), sandboxed
+After=network.target
+
+[Service]
+EnvironmentFile=-/etc/wha/env
+User=whatasks
+Group=whatasks
+ExecStart=/usr/bin/python3 -I -B /opt/wha-tasks/queue_server.py
+Environment=STATE=/var/lib/wha-tasks PORT=3019
+StateDirectory=wha-tasks
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/wha-tasks
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+# None of the journals, nor anything that would let this process become another user.
+InaccessiblePaths=-/var/lib/bracelet -/var/lib/wha-life -/etc/cloudflared -/mnt -/run/docker.sock -/var/snap/lxd
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+RestrictAddressFamilies=AF_INET AF_UNIX
+# Listens on the loopback only and never calls out.
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=150M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

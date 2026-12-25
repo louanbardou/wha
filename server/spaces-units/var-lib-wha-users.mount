@@ -1,0 +1,11 @@
+[Unit]
+Description=Wha account folders: symbolic links inside them are never followed
+
+[Mount]
+What=/var/lib/wha/users
+Where=/var/lib/wha/users
+Type=none
+Options=bind,nosymfollow
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+[Unit]
+StartLimitBurst=10
+StartLimitIntervalSec=12h
+Description=Wha night overview of past days (at most 8 blocks)
+After=network-online.target
+
+[Service]
+EnvironmentFile=-/etc/wha/env
+Type=oneshot
+User=wha
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/venv/bin/python -B /opt/wha/agent/chapters.py nightly
+Environment=DATA=/var/lib/bracelet HF_HUB_OFFLINE=1
+TimeoutStartSec=2h
+Restart=on-failure
+RestartSec=20min
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+ReadWritePaths=/var/lib/bracelet
+InaccessiblePaths=-/var/lib/bracelet/token -/var/lib/bracelet/read_token -/var/lib/bracelet/claude_oauth_token -/var/lib/bracelet/claude -/etc/cloudflared
+PrivateTmp=true
+PrivateDevices=true

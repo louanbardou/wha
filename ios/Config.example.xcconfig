@@ -1,0 +1,19 @@
+// Copy to Config.xcconfig (git-ignored) and edit. In .xcconfig files "//" starts a comment,
+// so give host names only, without "https://".
+
+// Journal server: https://<host>/bracelet/api and https://<host>/wha/...
+WHA_SERVER_HOST = example.com
+// Account service and public pages: https://<host>/sync, /terms.html, /privacy.html, /download.html
+WHA_ACCOUNT_HOST = wha.example.com
+// Shown in the app as the contact address.
+WHA_SUPPORT_EMAIL = support@example.com
+
+// Your Apple developer team ID (leave empty for the Simulator).
+DEVELOPMENT_TEAM =
+// Bundle identifiers: <prefix>.bracelet
+WHA_BUNDLE_PREFIX = com.example
+
+// Optional keys for your own single-user server build. Leave empty in any build you hand out:
+// users then sign in with an account.
+BRACELET_UPLOAD_TOKEN =
+BRACELET_READ_TOKEN =

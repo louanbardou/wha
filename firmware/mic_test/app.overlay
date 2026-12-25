@@ -1,0 +1,5 @@
+&zephyr_udc0 {
+	cdc_test: cdc_test {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};

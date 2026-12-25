@@ -1,0 +1,29 @@
+# Grouping of the voices labelled « autre / incertain » (voice_clusters.py). OBSERVATION: writes voice_clusters.db only.
+# NOT enabled by default.
+[Unit]
+Description=Bracelet voice groups (observation, no network, off-peak)
+After=bracelet-voice.service
+[Service]
+User=wha
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/voice-venv/bin/python /opt/wha/agent/voice_clusters.py
+Environment=DATA=/var/lib/bracelet VC_HOURS=0-6
+Restart=on-failure
+RestartSec=300
+Nice=15
+CPUQuota=100%
+IOSchedulingClass=idle
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+ReadWritePaths=/var/lib/bracelet
+ReadOnlyPaths=/var/lib/bracelet/voice.db
+InaccessiblePaths=-/var/lib/bracelet/token -/var/lib/bracelet/read_token -/var/lib/bracelet/claude_oauth_token -/var/lib/bracelet/claude -/var/lib/bracelet/groq_key -/var/lib/wha-life -/etc/cloudflared
+PrivateTmp=true
+PrivateDevices=true
+PrivateNetwork=true
+MemoryHigh=800M
+MemoryMax=1G
+[Install]
+WantedBy=multi-user.target

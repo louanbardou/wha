@@ -1,0 +1,10 @@
+[Unit]
+Description=Wha life journal: apply what waits in life-spool every 5 minutes (safety net for the path unit)
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+Unit=wha-life-apply.service
+
+[Install]
+WantedBy=timers.target

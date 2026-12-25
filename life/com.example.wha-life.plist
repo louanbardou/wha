@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.example.wha-life</string>
+  <key>ProgramArguments</key><array><string>/Applications/Wha Export.app/Contents/MacOS/wha-export</string></array>
+  <key>StartCalendarInterval</key><array>
+    <dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/Users/YOUR_USER/Library/Application Support/WhaLife/export.log</string>
+  <key>StandardErrorPath</key><string>/Users/YOUR_USER/Library/Application Support/WhaLife/export.log</string>
+  <key>ProcessType</key><string>Standard</string>
+</dict></plist>

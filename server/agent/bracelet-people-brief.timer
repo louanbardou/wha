@@ -1,0 +1,14 @@
+[Unit]
+Description=Wha brief: 5 min after each enrichment pass
+
+[Timer]
+OnCalendar=*-*-* 04:35:00 Europe/Paris
+OnCalendar=*-*-* 12:05:00 Europe/Paris
+OnCalendar=*-*-* 14:05:00 Europe/Paris
+OnCalendar=*-*-* 18:05:00 Europe/Paris
+OnCalendar=*-*-* 22:05:00 Europe/Paris
+Persistent=true
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

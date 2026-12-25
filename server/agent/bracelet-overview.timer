@@ -1,0 +1,13 @@
+[Unit]
+Description=Wha overview of past days: 04:00, and after the evening exports
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 Europe/Paris
+# after the Mac's evening exports: past days are redone only if new data about them arrived
+OnCalendar=*-*-* 18:45:00 Europe/Paris
+OnCalendar=*-*-* 20:45:00 Europe/Paris
+OnCalendar=*-*-* 22:45:00 Europe/Paris
+Persistent=true
+
+[Install]
+WantedBy=timers.target

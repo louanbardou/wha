@@ -1,0 +1,14 @@
+[Unit]
+Description=Wha enrichment: 04:30 (after the overview), 12, 14, 18, 22 h Paris
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 Europe/Paris
+OnCalendar=*-*-* 12:00:00 Europe/Paris
+OnCalendar=*-*-* 14:00:00 Europe/Paris
+OnCalendar=*-*-* 18:00:00 Europe/Paris
+OnCalendar=*-*-* 22:00:00 Europe/Paris
+Persistent=true
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

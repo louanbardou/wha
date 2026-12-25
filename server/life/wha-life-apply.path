@@ -1,0 +1,10 @@
+[Unit]
+Description=Wha life journal: a batch arrived in life-spool
+
+[Path]
+PathChanged=/var/lib/bracelet/life-spool
+Unit=wha-life-apply.service
+TriggerLimitIntervalSec=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=wha. accounts and sync, 127.0.0.1:3040
+After=network-online.target
+[Service]
+EnvironmentFile=-/etc/wha/env
+EnvironmentFile=/etc/wha/sync.env
+User=wha
+WorkingDirectory=/opt/wha/sync
+ExecStart=/usr/bin/python3 -B sync.py
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/wha/sync/data
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

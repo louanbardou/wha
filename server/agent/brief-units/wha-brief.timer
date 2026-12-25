@@ -1,0 +1,13 @@
+[Unit]
+Description=Wha recap at 12, 14, 18 and 22 h Paris
+
+[Timer]
+OnCalendar=*-*-* 12:00:00 Europe/Paris
+OnCalendar=*-*-* 14:00:00 Europe/Paris
+OnCalendar=*-*-* 18:00:00 Europe/Paris
+OnCalendar=*-*-* 22:00:00 Europe/Paris
+Persistent=true
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

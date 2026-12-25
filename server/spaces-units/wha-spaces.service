@@ -1,0 +1,6 @@
+[Unit]
+Description=Wha: one isolated journal per account
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/wha/provision.py

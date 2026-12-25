@@ -1,0 +1,10 @@
+[Unit]
+Description=Wha daily tasks at 10:00 (Paris)
+
+[Timer]
+OnCalendar=*-*-* 10:00:00 Europe/Paris
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

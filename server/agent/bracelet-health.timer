@@ -1,0 +1,11 @@
+[Unit]
+Description=Wha health check every 5 minutes
+
+[Timer]
+OnBootSec=3min
+OnActiveSec=1min
+OnUnitActiveSec=5min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

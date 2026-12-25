@@ -1,0 +1,34 @@
+[Unit]
+Description=Wha voice print and « me / not me » labels (account %i)
+After=network.target
+RequiresMountsFor=/var/lib/wha/users
+
+[Service]
+User=wha
+Type=simple
+Restart=always
+RestartSec=30
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/voice-venv/bin/python -B /opt/wha/agent/voice.py
+Environment=DATA=/var/lib/wha/users/%i
+Nice=15
+CPUQuota=200%%
+PrivateNetwork=true
+MemoryMax=2G
+TemporaryFileSystem=/var/lib:ro
+BindPaths=/var/lib/wha/users/%i
+ProtectHome=tmpfs
+ProtectSystem=strict
+NoNewPrivileges=true
+PrivateUsers=true
+ProtectProc=invisible
+Slice=wha.slice
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+InaccessiblePaths=-/var/log -/run/log -/mnt -/etc/cloudflared -/run/docker.sock -/var/snap/lxd
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

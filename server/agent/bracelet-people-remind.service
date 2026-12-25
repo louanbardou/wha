@@ -1,0 +1,24 @@
+[Unit]
+Description=Wha: presence (names cited, agenda guests) and reminder cards before meetings; proposals only, nothing sent
+StartLimitBurst=10
+StartLimitIntervalSec=1h
+
+[Service]
+EnvironmentFile=-/etc/wha/env
+Type=oneshot
+User=wha
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/venv/bin/python -B /opt/wha/agent/reminders_run.py --data /var/lib/bracelet
+Environment=DATA=/var/lib/bracelet LIFE_DB=/var/lib/wha-life/life.db HF_HUB_OFFLINE=1
+TimeoutStartSec=5min
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+ReadWritePaths=/var/lib/bracelet
+ReadOnlyPaths=/var/lib/wha-life
+InaccessiblePaths=-/var/lib/bracelet/token -/var/lib/bracelet/read_token -/var/lib/bracelet/claude_oauth_token -/var/lib/bracelet/claude -/var/lib/bracelet/groq_key -/var/lib/bracelet/task_publish_key -/etc/cloudflared
+IPAddressDeny=any
+PrivateTmp=true
+PrivateDevices=true

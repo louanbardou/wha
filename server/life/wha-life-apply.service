@@ -1,0 +1,26 @@
+[Unit]
+Description=Wha life journal: applies the Mac's incremental batches (life-spool) to life.db
+# one trigger per batch received: never refuse them for coming fast
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+User=wha
+WorkingDirectory=/opt/wha/life
+ExecStart=/usr/bin/python3 -I -B /opt/wha/life/life_apply.py
+Environment=DATA=/var/lib/bracelet LIFE_DIR=/var/lib/wha-life
+TimeoutStartSec=10min
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+# only the spool is visible of /var/lib/bracelet: no token, no key, no other journal
+TemporaryFileSystem=/var/lib/bracelet:ro
+BindPaths=/var/lib/bracelet/life-spool
+ReadWritePaths=/var/lib/wha-life
+InaccessiblePaths=-/etc/cloudflared -/var/lib/wha-tasks -/run/docker.sock -/var/snap/lxd
+PrivateTmp=true
+PrivateDevices=true
+PrivateNetwork=true
+MemoryMax=400M

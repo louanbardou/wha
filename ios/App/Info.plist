@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).health</string>
+	</array>
+	<key>BraceletReadToken</key>
+	<string>$(BRACELET_READ_TOKEN)</string>
+	<key>BraceletUploadToken</key>
+	<string>$(BRACELET_UPLOAD_TOKEN)</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Wha</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Wha</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.1</string>
+	<key>CFBundleVersion</key>
+	<string>7</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Wha connects to your band over Bluetooth to receive the audio it records.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Wha uses the iPhone microphone while you dictate a question.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Wha turns your spoken question into text.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>figtree.ttf</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+		<string>fetch</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchMark</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
+	<key>WhaAccountHost</key>
+	<string>$(WHA_ACCOUNT_HOST)</string>
+	<key>WhaServerHost</key>
+	<string>$(WHA_SERVER_HOST)</string>
+	<key>WhaSupportEmail</key>
+	<string>$(WHA_SUPPORT_EMAIL)</string>
+</dict>
+</plist>

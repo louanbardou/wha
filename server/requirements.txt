@@ -1,0 +1,11 @@
+# Python >= 3.11. The upload server, account service and task queue use only the standard library.
+# Voice activity detection, search embeddings and the MCP tools:
+fireredvad
+huggingface_hub
+torch
+transformers>=4.40
+sentencepiece
+mcp<2
+numpy
+# Optional, voice labels ("me / not me") only. Install in a separate venv (/opt/wha/voice-venv) with numpy:
+# sherpa-onnx

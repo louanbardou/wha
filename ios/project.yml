@@ -1,0 +1,63 @@
+# Generate the Xcode project: cp Config.example.xcconfig Config.xcconfig && xcodegen generate
+name: Bracelet
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+packages:
+  BraceletCore:
+    path: BraceletCore
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+targets:
+  BraceletUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Bracelet
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(WHA_BUNDLE_PREFIX).bracelet.uitests
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+  Bracelet:
+    type: application
+    platform: iOS
+    sources: [App]
+    scheme:
+      testTargets: [BraceletUITests]
+    dependencies:
+      - package: BraceletCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Wha
+        CFBundleName: Wha
+        CFBundleShortVersionString: "1.1"
+        CFBundleVersion: "7"
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchMark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [bluetooth-central, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).health]
+        UIAppFonts: [figtree.ttf]
+        UIUserInterfaceStyle: Dark
+        NSMicrophoneUsageDescription: "Wha uses the iPhone microphone while you dictate a question."
+        NSSpeechRecognitionUsageDescription: "Wha turns your spoken question into text."
+        NSBluetoothAlwaysUsageDescription: "Wha connects to your band over Bluetooth to receive the audio it records."
+        ITSAppUsesNonExemptEncryption: false
+        WhaServerHost: $(WHA_SERVER_HOST)
+        WhaAccountHost: $(WHA_ACCOUNT_HOST)
+        WhaSupportEmail: $(WHA_SUPPORT_EMAIL)
+        BraceletUploadToken: $(BRACELET_UPLOAD_TOKEN)
+        BraceletReadToken: $(BRACELET_READ_TOKEN)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(WHA_BUNDLE_PREFIX).bracelet
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

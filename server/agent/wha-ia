@@ -1,0 +1,14 @@
+#!/bin/sh
+# On the server: wha-ia on | off | days N (0 = everything) | newpassword | log | status
+D=/var/lib/bracelet; umask 077
+set_cfg() { printf '{"enabled": %s, "days": %s}\n' "$1" "$2" > $D/ia.json; }
+days() { python3 -c 'import json;print(json.load(open("/var/lib/bracelet/ia.json")).get("days",0))' 2>/dev/null || echo 0; }
+case "$1" in
+  on) set_cfg true "$(days)";;
+  off) set_cfg false "$(days)";;
+  days) case "$2" in ''|*[!0-9]*) echo "usage: wha-ia days N"; exit 1;; esac; set_cfg true "$2";;
+  newpassword) python3 -c 'import secrets;print(secrets.token_urlsafe(24))' > $D/ia_password;;
+  log) sqlite3 -readonly $D/bracelet.db "select datetime(at,'unixepoch','localtime'),route,status,results,client from ia_log order by at desc limit 40" 2>/dev/null || python3 -c 'import sqlite3,time;[print(time.strftime("%F %T",time.localtime(a)),*r) for a,*r in sqlite3.connect("file:/var/lib/bracelet/bracelet.db?mode=ro",uri=True).execute("select * from ia_log order by at desc limit 40")]';;
+  status) cat $D/ia.json;;
+  *) echo "usage: wha-ia on|off|days N|newpassword|log|status";;
+esac

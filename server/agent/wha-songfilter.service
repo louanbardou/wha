@@ -1,0 +1,31 @@
+[Unit]
+Description=Wha song filter: sets aside the lyrics transcribed while Spotify was playing
+After=network-online.target wha-spotify.service
+[Service]
+EnvironmentFile=-/etc/wha/env
+User=wha
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/venv/bin/python -B /opt/wha/agent/songfilter.py loop
+Environment=DATA=/var/lib/bracelet LIFE_DIR=/var/lib/wha-life
+Restart=always
+RestartSec=20
+# The mask on life.db is lost when the nightly export replaces that file: a restart every hour puts it back.
+RuntimeMaxSec=1h
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+# Journal and groq_key. /var/lib/wha-life stays read only (ProtectSystem=strict): only spotify.db is needed there.
+ReadWritePaths=/var/lib/bracelet
+InaccessiblePaths=-/var/lib/bracelet/token -/var/lib/bracelet/read_token -/var/lib/bracelet/claude_oauth_token -/var/lib/bracelet/claude
+InaccessiblePaths=-/var/lib/bracelet/segments -/var/lib/bracelet/ia.json -/var/lib/bracelet/ia_password -/var/lib/bracelet/task_publish_key -/var/lib/bracelet/tasks.db
+InaccessiblePaths=-/var/lib/wha-life/life.db -/var/lib/wha-life/spotify.json -/var/lib/wha-tasks
+InaccessiblePaths=-/mnt -/etc/cloudflared -/run/docker.sock -/var/snap/lxd
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+MemoryMax=1G
+[Install]
+WantedBy=multi-user.target

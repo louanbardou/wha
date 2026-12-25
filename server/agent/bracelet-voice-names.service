@@ -1,0 +1,24 @@
+[Unit]
+Description=Wha: infer names / context descriptors of voice groups (no network, no model call unless quota allows)
+# Manual switch: nothing runs until this file exists (create it by hand once you have decided to enable names).
+ConditionPathExists=/var/lib/bracelet/VOICE_NAMES_CONFIRMED
+
+[Service]
+Type=oneshot
+User=wha
+WorkingDirectory=/opt/wha/agent
+UMask=0077
+NoNewPrivileges=true
+ExecStart=/opt/wha/venv/bin/python -B /opt/wha/agent/voice_names.py apply
+Environment=DATA=/var/lib/bracelet VOICE_NAMES_OWNER=1
+Nice=15
+MemoryMax=1G
+IPAddressDeny=any
+ProtectSystem=strict
+# SQLite WAL creates -wal/-shm beside people.db, so the folder (not single files) must be writable; the rest is closed
+ReadWritePaths=/var/lib/bracelet
+InaccessiblePaths=-/var/lib/bracelet/token -/var/lib/bracelet/read_token -/var/lib/bracelet/claude_oauth_token -/var/lib/bracelet/claude -/var/lib/bracelet/groq_key -/var/lib/bracelet/task_publish_key -/var/lib/bracelet/agent_queue_key -/etc/cloudflared
+ProtectHome=tmpfs
+PrivateDevices=true
+ReadOnlyPaths=/var/lib/wha-life
+PrivateTmp=true

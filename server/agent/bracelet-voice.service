@@ -1,0 +1,27 @@
+# Voice print of the OWNER space ($DATA=/var/lib/bracelet): same program as wha-voice@, no automatic discovery (VOICE_AUTO is gone).
+# Not enabled by default.
+[Unit]
+Description=Bracelet voice print: moi / autre / incertain labels (owner space, no network)
+After=bracelet-worker.service
+[Service]
+User=wha
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/voice-venv/bin/python -B /opt/wha/agent/voice.py
+Environment=DATA=/var/lib/bracelet
+Restart=always
+RestartSec=30
+Nice=15
+CPUQuota=100%
+IOSchedulingClass=idle
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+ReadWritePaths=/var/lib/bracelet
+InaccessiblePaths=-/var/lib/bracelet/token -/var/lib/bracelet/read_token -/var/lib/bracelet/claude_oauth_token -/var/lib/bracelet/claude -/var/lib/bracelet/groq_key -/var/lib/wha-life -/etc/cloudflared
+PrivateTmp=true
+PrivateDevices=true
+PrivateNetwork=true
+MemoryMax=1G
+[Install]
+WantedBy=multi-user.target

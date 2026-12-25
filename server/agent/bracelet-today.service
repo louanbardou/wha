@@ -1,0 +1,25 @@
+[Unit]
+Description=Wha daily tasks: asks each account's question service for its 10:00 list
+After=network-online.target bracelet-ask.service
+
+[Service]
+EnvironmentFile=-/etc/wha/env
+Type=oneshot
+User=wha
+ExecStart=/usr/bin/python3 -B /opt/wha/agent/daily_morning.py
+TimeoutStartSec=2h
+# Of everything under /var/lib, only each service's port and key. Loopback only.
+TemporaryFileSystem=/var/lib:ro
+BindReadOnlyPaths=/var/lib/bracelet/read_token /var/lib/wha/control
+ProtectHome=tmpfs
+ProtectSystem=strict
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+InaccessiblePaths=-/run/docker.sock -/var/snap/lxd -/etc/cloudflared
+IPAddressDeny=any
+IPAddressAllow=localhost
+UMask=0077

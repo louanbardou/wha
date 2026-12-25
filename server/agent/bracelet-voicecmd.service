@@ -1,0 +1,18 @@
+[Unit]
+Description=wha voice commands (shadow unless VOICECMD_LIVE=1 and the voice measurement passes)
+
+[Service]
+EnvironmentFile=-/etc/wha/env
+Type=oneshot
+User=wha
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/venv/bin/python /opt/wha/agent/voicecmd.py
+Environment=DATA=/var/lib/bracelet VOICECMD_LIVE=0
+UMask=0077
+Nice=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+ReadWritePaths=/var/lib/bracelet
+PrivateTmp=true
+PrivateNetwork=true

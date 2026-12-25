@@ -1,0 +1,6 @@
+[Unit]
+Description=Wha: all other accounts together
+
+[Slice]
+MemoryMax=14G
+TasksMax=2000

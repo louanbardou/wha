@@ -1,0 +1,26 @@
+[Unit]
+Description=Bracelet journal agent (127.0.0.1:3018), sandboxed
+After=network-online.target
+[Service]
+EnvironmentFile=-/etc/wha/env
+User=wha
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/venv/bin/python /opt/wha/agent/ask_server.py
+Environment=DATA=/var/lib/bracelet HF_HUB_OFFLINE=1
+Restart=always
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+# No access to other projects, their secrets, SSH keys: only the bracelet code, read only.
+ProtectHome=tmpfs
+ReadWritePaths=/var/lib/bracelet
+# The agent needs neither the upload key, the audio files nor the Groq key.
+InaccessiblePaths=-/var/lib/bracelet/token -/var/lib/bracelet/segments -/var/lib/bracelet/groq_key -/mnt -/etc/cloudflared
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+MemoryMax=5G
+[Install]
+WantedBy=multi-user.target

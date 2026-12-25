@@ -1,0 +1,36 @@
+[Unit]
+Description=Wha task outbox for the account's own agent (account %i)
+After=network.target
+RequiresMountsFor=/var/lib/wha/users
+
+[Service]
+EnvironmentFile=-/etc/wha/env
+User=wha
+ExecStart=/usr/bin/python3 -I -B /opt/wha-tasks/queue_server.py
+Environment=STATE=/var/lib/wha/users/%i/queue
+EnvironmentFile=/var/lib/wha/control/%i/queue.env
+# Only this queue exists under /var/lib: not even the account's journal.
+TemporaryFileSystem=/var/lib:ro
+BindPaths=/var/lib/wha/users/%i/queue
+ProtectHome=true
+ProtectSystem=strict
+NoNewPrivileges=true
+# Its own user namespace: it cannot reach into other processes (/proc/<pid>/root, environ, memory), same user or not.
+PrivateUsers=true
+ProtectProc=invisible
+Slice=wha.slice
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+InaccessiblePaths=-/var/log -/run/log -/mnt -/etc/cloudflared -/run/docker.sock -/var/snap/lxd
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=150M
+UMask=0077
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

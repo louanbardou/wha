@@ -1,0 +1,23 @@
+[Unit]
+StartLimitBurst=10
+StartLimitIntervalSec=12h
+Description=Wha profiles: enrichment pass, observation mode (facts proposed, nothing shown or sent)
+After=network-online.target
+
+[Service]
+EnvironmentFile=-/etc/wha/env
+Type=oneshot
+User=wha
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/venv/bin/python -B /opt/wha/agent/people_run.py enrich --data /var/lib/bracelet
+Environment=DATA=/var/lib/bracelet HF_HUB_OFFLINE=1
+TimeoutStartSec=1h
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+ReadWritePaths=/var/lib/bracelet
+InaccessiblePaths=-/var/lib/bracelet/token -/var/lib/bracelet/read_token -/var/lib/bracelet/claude_oauth_token -/var/lib/bracelet/claude -/var/lib/bracelet/task_publish_key -/etc/cloudflared
+PrivateTmp=true
+PrivateDevices=true

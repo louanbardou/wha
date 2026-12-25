@@ -1,0 +1,40 @@
+[Unit]
+Description=Wha voice print: moi / autre / incertain labels (account %i)
+After=wha-worker@%i.service
+RequiresMountsFor=/var/lib/wha/users
+
+# One process per account, same sandbox as wha-worker@: of everything under /var/lib, only this account's folder exists.
+# No network at all. The model is read only (pipeline/models/voice), numpy and sherpa-onnx come from voice-venv.
+# It writes voice.db (600) and utterance_voice in this account's bracelet.db, nothing else. Idle (no consent, no reading):
+# it only looks at voice.db every 30 s and loads no model.
+[Service]
+User=wha
+Type=simple
+Restart=always
+RestartSec=30
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/voice-venv/bin/python -B /opt/wha/agent/voice.py
+Environment=DATA=/var/lib/wha/users/%i
+Nice=15
+CPUQuota=100%
+IOSchedulingClass=idle
+PrivateNetwork=true
+MemoryMax=1G
+TemporaryFileSystem=/var/lib:ro
+BindPaths=/var/lib/wha/users/%i
+ProtectHome=tmpfs
+ProtectSystem=strict
+NoNewPrivileges=true
+PrivateUsers=true
+ProtectProc=invisible
+Slice=wha.slice
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+# keys and tokens of the account stay invisible to this service (not needed here)
+InaccessiblePaths=-/var/lib/wha/users/%i/groq_key -/var/lib/wha/users/%i/claude_oauth_token -/var/lib/wha/users/%i/claude -/var/lib/wha/users/%i/token -/var/lib/wha/users/%i/read_token -/var/lib/wha/users/%i/task_publish_key -/var/log -/run/log -/mnt -/etc/cloudflared -/run/docker.sock -/var/snap/lxd
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

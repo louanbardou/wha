@@ -1,0 +1,35 @@
+[Unit]
+Description=Wha voice detection (account %i)
+After=network.target
+RequiresMountsFor=/var/lib/wha/users
+
+[Service]
+User=wha
+Type=simple
+Restart=always
+RestartSec=20
+WorkingDirectory=/opt/wha
+ExecStart=/opt/wha/venv/bin/python -B /opt/wha/worker.py
+Environment=DATA=/var/lib/wha/users/%i HF_HUB_OFFLINE=1 LIFE_DIR=/var/lib/wha/users/%i LIFE_DB=/var/lib/wha/users/%i/life.db
+Nice=10
+PrivateNetwork=true
+MemoryMax=2G
+# The sandbox: of everything under /var/lib, only this account's folder exists.
+TemporaryFileSystem=/var/lib:ro
+BindPaths=/var/lib/wha/users/%i
+ProtectHome=tmpfs
+ProtectSystem=strict
+NoNewPrivileges=true
+# Its own user namespace: it cannot reach into other processes (/proc/<pid>/root, environ, memory), same user or not.
+PrivateUsers=true
+ProtectProc=invisible
+Slice=wha.slice
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+InaccessiblePaths=-/var/log -/run/log -/mnt -/etc/cloudflared -/run/docker.sock -/var/snap/lxd
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

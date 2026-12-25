@@ -1,0 +1,21 @@
+[Unit]
+Description=Wha Spotify: what is playing every 2 s, history every hour
+After=network-online.target
+[Service]
+EnvironmentFile=-/etc/wha/env
+User=wha
+WorkingDirectory=/opt/wha/agent
+ExecStart=/opt/wha/venv/bin/python -B /opt/wha/agent/spotify.py poll
+Environment=DATA=/var/lib/bracelet LIFE_DIR=/var/lib/wha-life
+Restart=always
+RestartSec=60
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+ReadWritePaths=/var/lib/wha-life
+InaccessiblePaths=-/var/lib/bracelet -/etc/cloudflared
+PrivateTmp=true
+PrivateDevices=true
+[Install]
+WantedBy=multi-user.target

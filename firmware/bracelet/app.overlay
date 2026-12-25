@@ -1,0 +1,21 @@
+&zephyr_udc0 {
+	cdc_test: cdc_test {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+
+/* Enabled by the board and receiving from start-up: unused, USB CDC serves. */
+&uart0 {
+	status = "disabled";
+};
+
+/* On D4 / D5 (P0.04 is the external I2S microphone's data): must not start. */
+&i2c1 {
+	status = "disabled";
+};
+
+/* Motion sensor interrupt (P0.11) through pin SENSE: no GPIOTE channel taken
+ * (mic_i2s.c drives channels 6 and 7 itself) and less current. */
+&gpio0 {
+	sense-edge-mask = <0x800>;
+};

@@ -1,0 +1,24 @@
+[Unit]
+Description=Wha evening recap: writes it at each account's time, e-mails it where turned on
+After=network-online.target bracelet-ask.service
+
+[Service]
+EnvironmentFile=-/etc/wha/env
+EnvironmentFile=-/etc/wha/sync.env
+Type=oneshot
+User=wha
+ExecStart=/usr/bin/python3 -B /opt/wha/agent/daily_evening.py
+StateDirectory=wha-evening
+TimeoutStartSec=15min
+TemporaryFileSystem=/var/lib:ro
+BindReadOnlyPaths=/var/lib/bracelet/read_token /var/lib/wha/control
+ProtectHome=tmpfs
+ProtectSystem=strict
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+InaccessiblePaths=-/run/docker.sock -/var/snap/lxd -/etc/cloudflared
+UMask=0077

@@ -1,0 +1,17 @@
+[Unit]
+Description=Wha: recap of the day so far (one pass per account)
+
+[Service]
+EnvironmentFile=-/etc/wha/env
+Type=oneshot
+User=wha
+WorkingDirectory=/opt/wha/agent
+ExecStart=/usr/bin/python3 -I -B /opt/wha/agent/brief.py
+Environment=DATA=/var/lib/bracelet
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/bracelet
+PrivateTmp=true
+TimeoutStartSec=10min
+Nice=10

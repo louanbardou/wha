@@ -1,0 +1,19 @@
+[Unit]
+Description=Bracelet audio storage 127.0.0.1:3017
+After=network-online.target
+[Service]
+EnvironmentFile=-/etc/wha/env
+User=wha
+ExecStart=/usr/bin/python3 /opt/wha/server.py
+Environment=DATA=/var/lib/bracelet PORT=3017
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/bracelet
+PrivateTmp=true
+MemoryMax=300M
+[Install]
+WantedBy=multi-user.target

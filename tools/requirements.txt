@@ -1,0 +1,6 @@
+# Host tools for the bracelet (written and used on macOS).
+# Also needed for bracelet_client.py: the Opus library (brew install opus).
+adafruit-nrfutil  # flash.py --serial
+bleak             # bracelet_client.py
+numpy             # capture_mic.py, firmware/bracelet/test/test_gate.py
+pyserial          # flash.py, capture_mic.py, tap_tuner.py, ble_pairing.py

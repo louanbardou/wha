@@ -1,0 +1,9 @@
+[Unit]
+Description=Wha: voice names, nightly
+
+[Timer]
+OnCalendar=*-*-* 04:50:00 Europe/Paris
+Persistent=true
+
+[Install]
+WantedBy=timers.target

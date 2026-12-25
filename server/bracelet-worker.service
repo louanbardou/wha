@@ -1,0 +1,21 @@
+[Unit]
+Description=Bracelet pipeline worker (FireRedVAD, observation mode)
+After=bracelet-web.service
+[Service]
+User=wha
+WorkingDirectory=/opt/wha
+ExecStart=/opt/wha/venv/bin/python /opt/wha/worker.py
+Environment=DATA=/var/lib/bracelet
+Restart=always
+RestartSec=20
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/bracelet
+PrivateTmp=true
+PrivateNetwork=true
+MemoryMax=2G
+[Install]
+WantedBy=multi-user.target

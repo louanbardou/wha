@@ -1,0 +1,23 @@
+[Unit]
+Description=Wha health check: writes /var/lib/bracelet/health.json
+
+[Service]
+Type=oneshot
+User=wha
+# to read the journal of the other services (only lines are counted)
+SupplementaryGroups=adm systemd-journal
+WorkingDirectory=/opt/wha/agent
+ExecStart=/usr/bin/python3 -I -B /opt/wha/agent/health.py
+Environment=DATA=/var/lib/bracelet LIFE_DIR=/var/lib/wha-life
+TimeoutStartSec=3min
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+ReadWritePaths=/var/lib/bracelet
+InaccessiblePaths=-/var/lib/bracelet/token -/var/lib/bracelet/read_token -/var/lib/bracelet/groq_key -/var/lib/bracelet/claude_oauth_token -/var/lib/bracelet/claude -/var/lib/bracelet/ia_password -/var/lib/bracelet/task_publish_key -/var/lib/wha-tasks -/etc/cloudflared -/run/docker.sock -/var/snap/lxd
+PrivateTmp=true
+PrivateDevices=true
+PrivateNetwork=true
+MemoryMax=300M
